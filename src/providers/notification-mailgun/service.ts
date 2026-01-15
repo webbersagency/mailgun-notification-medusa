@@ -84,8 +84,8 @@ class MailgunNotificationProviderService extends AbstractNotificationProviderSer
       templateConfig.template(notification.data)
     )
 
-    const subject = templateConfig.subject(
-      (notification?.data?.locale as string) ?? this.options_.default_locale
+    const templateSubject = templateConfig.subject(
+      (notification.data?.locale as string) ?? this.options_.default_locale
     )
 
     try {
@@ -96,7 +96,7 @@ class MailgunNotificationProviderService extends AbstractNotificationProviderSer
 
       return this.client_.messages.create(this.options_.domain, {
         from: notification.from?.trim() || this.options_.from_email?.trim(),
-        subject,
+        subject: notification.data?.subject ?? templateSubject,
         to: notification.to,
         html: renderedTemplate,
         attachment: attachments,
