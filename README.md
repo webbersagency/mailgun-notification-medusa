@@ -54,7 +54,7 @@ pnpm add @webbers/mailgun-notification-medusa
 ```
 
 ## Configuration
-Add the provider to the `@medusajs/payment` module in your `medusa-config.ts` file:
+Add the provider to the `@medusajs/medusa/notification` module in your `medusa-config.ts` file:
 
 ```typescript
 module.exports = defineConfig({
